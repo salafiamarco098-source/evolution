@@ -37,6 +37,20 @@
     .sec-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .sec-tag { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; }
 
+    /* Gallery Section */
+    .gallery-sec { max-width: 1000px; margin: 0 auto 60px; padding: 0 20px; text-align: center; }
+    .gallery-sec h2 { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+    .gallery-sub { font-size: 14px; color: #94a3b8; margin-bottom: 24px; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+    .shot-card { background: #1e293b; border: 1.5px solid #334155; border-radius: 18px; padding: 10px; cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+    .shot-card:hover { transform: translateY(-4px); border-color: #f59e0b; }
+    .shot-card img { width: 100%; height: 390px; object-fit: cover; border-radius: 12px; display: block; background: #0f172a; }
+    .shot-caption { margin-top: 10px; font-size: 13px; font-weight: 700; color: #e2e8f0; }
+
+    /* Lightbox Zoom */
+    .lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.92); display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px; cursor: zoom-out; }
+    .lightbox img { max-width: 95%; max-height: 90vh; border-radius: 16px; border: 2px solid #f59e0b; box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+
     /* Features Grid */
     .features { max-width: 1000px; margin: 0 auto 60px; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
     .f-card { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 22px; }
@@ -99,6 +113,35 @@
     </div>
   </section>
 
+  <!-- GALLERIA SCREENSHOT -->
+  <section class="gallery-sec">
+    <h2>📱 Anteprima dell'App in Azione</h2>
+    <p class="gallery-sub">Tocca uno screenshot per ingrandirlo a schermo intero</p>
+    <div class="gallery-grid">
+      <div class="shot-card" onclick="openLightbox('screen1.jpg')">
+        <img src="screen1.jpg" alt="Avvio Evolution PRO" onerror="this.parentElement.style.display='none'">
+        <div class="shot-caption">🚀 Avvio & Scelta Lingua</div>
+      </div>
+      <div class="shot-card" onclick="openLightbox('screen2.jpg')">
+        <img src="screen2.jpg" alt="10 Settori Artigiani" onerror="this.parentElement.style.display='none'">
+        <div class="shot-caption">🛠️ 10 Settori Specialistici</div>
+      </div>
+      <div class="shot-card" onclick="openLightbox('screen3.jpg')">
+        <img src="screen3.jpg" alt="Catalogo Colori e Matasse" onerror="this.parentElement.style.display='none'">
+        <div class="shot-caption">🎨 Colori, Diametri & Matasse</div>
+      </div>
+      <div class="shot-card" onclick="openLightbox('screen4.jpg')">
+        <img src="screen4.jpg" alt="Ordine PDF e WhatsApp" onerror="this.parentElement.style.display='none'">
+        <div class="shot-caption">📄 Lista Cantiere & PDF</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX ZOOM IMMAGINE -->
+  <div id="lightbox" class="lightbox" onclick="this.style.display='none'">
+    <img id="lightbox-img" src="" alt="Screenshot ingrandito">
+  </div>
+
   <section class="features">
     <div class="f-card">
       <div class="f-icon">📁</div>
@@ -118,46 +161,3 @@
     <div class="f-card">
       <div class="f-icon">🎨</div>
       <h3>Colori, Diametri & Matasse</h3>
-      <p>Scegli il colore esatto del cavo, il diametro del tubo e seleziona al volo tra metri sfusi o matasse da 100m.</p>
-    </div>
-    <div class="f-card">
-      <div class="f-icon">💾</div>
-      <h3>Funziona Offline + Backup</h3>
-      <p>Nessun problema nei seminterrati o in cantieri senza campo: salva tutto in locale con esportazione backup.</p>
-    </div>
-    <div class="f-card">
-      <div class="f-icon">🌍</div>
-      <h3>Multilingua (IT/EN/ES/FR/DE)</h3>
-      <p>Scegli la tua lingua al primo avvio o cambiala in qualsiasi momento dalle Impostazioni integrate.</p>
-    </div>
-  </section>
-
-  <section class="info-section">
-    <div class="box-card">
-      <h3>📲 Come installare su Android</h3>
-      <ul class="steps">
-        <li>Clicca sul pulsante arancione <strong>Scarica Evolution PRO</strong> qui sopra.</li>
-        <li>Apri il file <code>Evolution-PRO-v1.0.apk</code> dalla barra notifiche o dai Download.</li>
-        <li>Se richiesto dal telefono, consenti l'installazione da questa fonte e premi <strong>Installa</strong>.</li>
-        <li>Scegli la lingua e inizia subito i tuoi <strong>15 giorni di prova gratuita</strong>.</li>
-      </ul>
-    </div>
-
-    <div class="box-card highlight">
-      <h3>👑 Licenza Trasparente</h3>
-      <p style="font-size:14px; color:#cbd5e1;">Prova tutte le funzioni illimitate sul campo senza impegno:</p>
-      <div class="price-tag">15 Giorni Gratis</div>
-      <p style="font-size:13px; color:#94a3b8; margin-bottom:14px;">
-        Al termine della prova puoi sbloccare <strong>Evolution PRO per sempre</strong> con un acquisto una tantum di <strong>15,00 €</strong>. Nessun abbonamento mensile.
-      </p>
-      <div style="font-size:12px; color:#10b981; font-weight:bold;">✓ Aggiornamenti inclusi • ✓ Backup illimitati</div>
-    </div>
-  </section>
-
-  <footer>
-    <p><strong>Evolution PRO</strong> — Ideazione, Progettazione e Sviluppo di <strong>Salafia Marco</strong></p>
-    <p style="margin-top:6px;">Copyright © 2026 Salafia Marco. Tutti i diritti riservati.</p>
-  </footer>
-
-</body>
-</html>
