@@ -40,3 +40,10 @@
 **Salafia Marco** — *Web & Mobile App Developer*  
 * Progetto: **Evolution PRO** (Gestione Materiali & Cantieri)
 * Progetto correlato: **SkyDay** (Web & Mobile Weather App)
+## 📸 Anteprima App
+<p float="left">
+  <img src="screen1.jpg" width="200" />
+  <img src="screen2.jpg" width="200" />
+  <img src="screen3.jpg" width="200" />
+  <img src="screen4.jpg" width="200" />
+</p>
